@@ -75,6 +75,7 @@ class MainActivity : ComponentActivity() {
                         Choice("横屏", listOf("停用","按机身轴","随屏幕旋转"), prefs.getInt("landscape",0)) {
                             prefs.edit().putInt("landscape",it).apply()
                         }
+                        UpdateCard()
                     }
                 }
             }
