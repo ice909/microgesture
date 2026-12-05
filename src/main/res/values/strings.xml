@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">微动手势</string>
+    <string name="description">把转腕手势转换为你选择的系统操作。</string>
+</resources>
