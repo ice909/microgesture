@@ -1,6 +1,7 @@
 # 发布 Android 版本
 
-1. 更新 `build.gradle.kts` 的 `versionCode` 和 `versionName`。推送提交，并在该提交上创建和推送 `vX.Y.Z` 标签。
-2. 在标签对应的工作树运行 `./gradlew testDebugUnitTest assembleRelease`，用既有安装包的签名密钥签署 release APK，命名为 `MicroGesture-X.Y.Z.apk`。
-3. 创建该标签的 GitHub Release 草稿并上传 APK。在仓库 Actions 页面运行 **Publish Android release**，分支选择 main，输入该标签。也可以运行 `gh workflow run release.yml -f tag=vX.Y.Z`。
-4. 工作流验证 APK 签名、包名、版本名和非调试标记后发布为 Latest。应用通过 GitHub 的 latest release API 检查版本并打开对应 APK 下载链接。
+修改 `build.gradle.kts` 中的 versionCode 和 versionName，提交到 main。确认构建成功后，在该提交上推送对应的版本标签，例如 `v1.2.1`。
+
+GitHub Actions 会检出该标签，执行单元测试和 assembleRelease，核对包名和版本，签名并验证签名证书。独立发布任务从构建任务下载 APK 和 SHA-256 文件并创建正式 Release。main 和 PR 上的构建只运行测试和打包。
+
+仓库 Actions Secrets 配置 ANDROID_RELEASE_KEYSTORE（Base64 编码的密钥库）和 ANDROID_RELEASE_PASSWORD。仓库变量 ANDROID_RELEASE_ALIAS 指定签名别名，ANDROID_RELEASE_SHA256 指定签名证书的 SHA-256 小写十六进制摘要。
